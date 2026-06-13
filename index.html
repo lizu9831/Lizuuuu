@@ -1,0 +1,196 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIZU</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#000;
+color:#fff;
+height:100vh;
+overflow:hidden;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.hidden{
+display:none;
+}
+
+#enterBtn{
+padding:15px 45px;
+background:transparent;
+border:1px solid #fff;
+color:#fff;
+font-size:18px;
+letter-spacing:4px;
+cursor:pointer;
+}
+
+#terminal{
+font-family:monospace;
+font-size:20px;
+line-height:2;
+text-align:center;
+}
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px, transparent 1px);
+background-size:80px 80px;
+opacity:.25;
+}
+
+.rain{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+.drop{
+position:absolute;
+top:-100px;
+width:1px;
+height:80px;
+background:rgba(255,255,255,.25);
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(120vh);
+}
+}
+
+.quote{
+position:relative;
+z-index:5;
+font-size:clamp(32px,6vw,70px);
+text-align:center;
+opacity:0;
+transition:2s;
+text-shadow:0 0 15px rgba(255,255,255,.4);
+}
+
+.show{
+opacity:1;
+}
+</style></head><body><audio id="music" loop>
+<source src="wishes.mp3" type="audio/mpeg">
+</audio><div id="enterScreen" class="screen">
+<button id="enterBtn">ENTER</button>
+</div><div id="terminalScreen" class="screen hidden">
+<div id="terminal"></div>
+</div><div id="finalScreen" class="screen hidden">
+<div class="stars"></div>
+<div class="rain" id="rain"></div><div class="quote" id="quote">
+some wishes<br>
+stay untold.
+</div>
+</div><script>
+
+const lines=[
+"INITIALIZING...",
+"ACCESSING USER: LIZU",
+"LOADING SOUNDTRACK...",
+"PLAYBACK READY"
+];
+
+document.getElementById("enterBtn").onclick=start;
+
+function start(){
+
+document.getElementById("enterScreen").classList.add("hidden");
+document.getElementById("terminalScreen").classList.remove("hidden");
+
+document.getElementById("music").play();
+
+typeLine();
+
+}
+
+let line=0;
+let char=0;
+
+function typeLine(){
+
+let terminal=document.getElementById("terminal");
+
+if(line>=lines.length){
+
+setTimeout(showFinal,1000);
+return;
+
+}
+
+if(char<lines[line].length){
+
+terminal.innerHTML+=lines[line][char];
+char++;
+
+setTimeout(typeLine,50);
+
+}else{
+
+terminal.innerHTML+="<br>";
+
+line++;
+char=0;
+
+setTimeout(typeLine,500);
+
+}
+
+}
+
+function showFinal(){
+
+document.getElementById("terminalScreen").classList.add("hidden");
+document.getElementById("finalScreen").classList.remove("hidden");
+
+for(let i=0;i<180;i++){
+
+let drop=document.createElement("div");
+
+drop.className="drop";
+
+drop.style.left=Math.random()*100+"%";
+
+drop.style.animationDuration=
+(0.5+Math.random())+"s";
+
+drop.style.animationDelay=
+Math.random()*2+"s";
+
+document.getElementById("rain")
+.appendChild(drop);
+
+}
+
+setTimeout(()=>{
+document.getElementById("quote")
+.classList.add("show");
+},300);
+
+}
+
+</script></body>
+</html>
